@@ -1,0 +1,47 @@
+{
+    "name": "3d_multi_robo_slam",
+    "build": {
+        "dockerfile": "../docker/jazzy_custom/Dockerfile"
+    },
+    "forwardPorts": [8765],
+    "remoteEnv": {
+        "DISPLAY": "${localEnv:DISPLAY}"
+    },
+    // "runArgs": [
+    //     "--device", "/dev/dri:/dev/dri",
+    //     "--gpus",
+    //     "all",
+    //     // "-u", "1000:1000" // so that host can access files created in the container
+    // ],
+    "runArgs": [
+        "--runtime=nvidia",
+        "--gpus",
+        "all",
+        "-e", "NVIDIA_VISIBLE_DEVICES=all",
+        "-e", "NVIDIA_DRIVER_CAPABILITIES=all",
+        "-e", "QT_X11_NO_MITSHM=1",
+        "--device", "/dev/dri:/dev/dri"
+        // "-u", "1000:1000" // so that host can access files created in the container
+    ],
+    "mounts": [
+        {
+            "source": "/tmp/.X11-unix",
+            "target": "/tmp/.X11-unix",
+            "type": "bind"
+        },
+        {
+            "source": "3d_multi_slam_ws_colcon",
+            "target": "/home/ubuntu/3d_multi_slam_ws",
+            "type": "volume"
+        }
+    ],
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "terminal.integrated.defaultProfile.linux": "bash"
+            }
+        }
+    },
+    "workspaceMount": "source=${localWorkspaceFolder},target=/home/ubuntu/3d_multi_slam_ws/src/Multi-Robot-Graph-SLAM,type=bind",
+    "workspaceFolder": "/home/ubuntu/3d_multi_slam_ws"
+}    
