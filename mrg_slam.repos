@@ -1,7 +1,7 @@
 repositories:
   mrg_slam:
     type: git
-    url: https://github.com/aserbremen/mrg_slam
+    url: https://github.com/Iamanooby/mrg_slam
     version: main
   mrg_slam_msgs:
     type: git
@@ -9,7 +9,7 @@ repositories:
     version: main
   mrg_slam_sim:
     type: git
-    url: https://github.com/aserbremen/mrg_slam_sim
+    url: https://github.com/Iamanooby/mrg_slam_sim
     verion: main
   small_gicp:
     type: git
